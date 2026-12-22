@@ -1,9 +1,11 @@
 ---
+import ExternalIcon from "./ExternalIcon.astro";
+
 /**
  * Renders text that may carry links: a plain string, or strings and links in
  * reading order.
  *
- * A link to another site ends in a small arrow, so the reader knows it leaves
+ * A link to another site ends in a small icon, so the reader knows it leaves
  * this one; screen readers hear "(another site)" instead. It opens in the same
  * tab, keeping the back button.
  */
@@ -22,6 +24,12 @@ interface Props {
 
 const { text } = Astro.props;
 const parts = typeof text === "string" ? [text] : text;
+
+/** "Claude Code docs" → ["Claude Code ", "docs"]. */
+function splitLastWord(label: string) {
+  const start = label.lastIndexOf(" ") + 1;
+  return [label.slice(0, start), label.slice(start)];
+}
 ---
 
 {
@@ -30,14 +38,18 @@ const parts = typeof text === "string" ? [text] : text;
       part
     ) : (
       <a href={part.href} class="link">
-        {part.label}
-        {/^https?:\/\//.test(part.href) && (
+        {/^https?:\/\//.test(part.href) ? (
           <>
-            {/* A narrow no-break space, not a margin: the underline runs through
-                it, and the arrow never wraps onto a line of its own. */}
-            <span aria-hidden="true">{"\u202F↗"}</span>
+            {/* The last word and the icon share a no-wrap span, so the icon
+                never lands on a line of its own. */}
+            {splitLastWord(part.label)[0]}
+            <span class="whitespace-nowrap">
+              {splitLastWord(part.label)[1]}<ExternalIcon />
+            </span>
             <span class="sr-only">(another site)</span>
           </>
+        ) : (
+          part.label
         )}
       </a>
     ),

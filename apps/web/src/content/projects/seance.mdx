@@ -1,0 +1,86 @@
+---
+title: "Séance"
+description: "A Solana wallet dashboard: connect a wallet to see its balance, tokens, NFTs and transactions, send SOL and tokens, and sign messages"
+order: 1
+stack: ["Solana Kit", "TanStack Query", "React", "TypeScript"]
+status: "Live"
+thumbnail: "./seance/thumbnail.webp"
+logo: "./seance/logo.svg"
+# The flame fills 58 of the file's 64 units, with 3 empty below it. These make
+# the flame itself 0.728em tall, dipping 0.011em below the baseline, the same
+# size as Grounder's logo.
+logoFit: { height: 0.803, drop: 0.049 }
+links:
+  - label: "Repository"
+    url: "https://github.com/andrej-kolic/seance"
+  - label: "Live"
+    url: "https://seance.andrejkolic.com"
+  - label: "Demo"
+    url: "https://seance-dev.andrejkolic.com"
+---
+
+import screenshot from "./seance/screenshot.webp";
+
+{/* Plain <img>, not <Image>: sharp is not installed. See ProjectCard. */}
+
+<img
+  src={screenshot.src}
+  width={screenshot.width}
+  height={screenshot.height}
+  alt="The Séance dashboard with the demo wallet connected on devnet: a balance of 1.5 SOL across the top, forms to send and to sign a message side by side, and below them the wallet's tokens and its recent transactions with amounts sent and received."
+/>
+
+## The problem
+
+A Solana wallet page needs more than the network gives it. The public mainnet server
+refuses any request that comes from a web page. Token balances arrive without a name or a
+logo. A transaction doesn't say who sent what to whom. And anyone can send you an NFT, so
+some of what a wallet holds is spam that advertises scam sites.
+
+It is also hard to try. A visitor without a wallet extension would see an empty page, and
+automated tests can't click through Phantom.
+
+## The approach
+
+The browser wallet keeps the keys and signs; Séance only asks. It finds any installed wallet
+that follows the Wallet Standard, the protocol Phantom, Solflare and others use to announce
+themselves to a page. It starts on devnet, where SOL is free test money.
+
+Everything about Solana lives in one core package with no React in it: it calls the network
+and turns the replies into plain models, and the pages only draw them. For a transaction, it
+compares the account's balances before and after to work out the direction, the amount and
+the other side.
+
+The [demo](https://seance-dev.andrejkolic.com) runs the same app on a fake network that
+answers in memory, with a built-in wallet, so it needs no extension and no money. The
+automated tests use the same fake answers.
+
+## The tradeoffs
+
+**A small proxy, for mainnet only.** Mainnet needs a provider's API key, and a key in the page
+is public. [seance-api](https://github.com/andrej-kolic/seance-api) keeps the key on the
+server and forwards only the calls the app makes. It can't carry the live connection that
+confirms a send, so that goes through PublicNode, a free service with no guarantee. When it
+is down, a transfer still lands; the page says it could not confirm it and links to the
+explorer, rather than calling it failed.
+
+**The older transaction format.** The Solana library builds the new version 1 transactions by
+default. Phantom's Chrome extension failed to sign them and Ledger can't, so every send uses
+version 0. A plain transfer needs nothing version 1 adds.
+
+**A short token list over names from the chain.** Any token can call itself "USD Coin", so
+Séance names only the tokens on its own list, for now just USDC. Every other token shows its
+shortened address, which is less friendly but never vouches for a fake.
+
+**Spam rules that miss some.** NFTs with a web address, a dollar sign or words like "claim" in
+the name are hidden behind a checkbox. On a labelled set of 43 spam and 46 real NFTs, the
+rules caught 41 and hid no real one. Images load only from known hosts, because loading one
+from a sender's own server would show them the visitor's IP address.
+
+## What I would do differently
+
+Test against a real Solana node from the first send. Every wallet test runs on a fake network
+I wrote, so where the fake is wrong, the tests agree with it. One send test even passed on the
+error message: on the fake network the transfer was never confirmed, and the test accepted
+that as a result. The fake is still right for speed and for the demo, but a few checks against
+a local node should have come with it.

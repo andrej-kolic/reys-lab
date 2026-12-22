@@ -31,7 +31,13 @@ const images: Record<string, ImageMetadata> = {
   "rookie-trader": screenshot,
 };
 
-const projects = (await getCollection("projects", ({ data }) => !data.draft)).sort(
+/**
+ * The projects the site had when this settled. Listed by hand, so a project
+ * added later does not appear in the record.
+ */
+const shown = ["grounder", "rookie-trader", "playbook"];
+
+const projects = (await getCollection("projects", ({ id }) => shown.includes(id))).sort(
   (a, b) => a.data.order - b.data.order,
 );
 

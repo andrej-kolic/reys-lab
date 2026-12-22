@@ -9,33 +9,57 @@ import { site } from "../lib/site";
 
 // Set by hand to the last date this page's text changed, not the build date,
 // which would move on every deploy and claim edits that never happened.
-const updated = "2026-11-10";
+const updated = "2026-12-22";
 
 const intro = [
   "I build systems that carry real businesses at scale: from national lotteries and sports betting, through e-government and SEO, to NFT marketplaces and real-time crypto trading. I go after the hard part: the architecture that decides if a product survives its own growth, whether I'm writing the code or leading the team that does.",
-  "Currently focusing on agentic development and building open-source tools that make it reliable on production codebases.",
+  "Currently focusing on web3 frontends, and on open-source tools that make agentic development reliable on production codebases.",
 ];
 
 const roles: Role[] = [
   {
     // "Personal projects" rather than "Independent Software Engineer": resume
     // guides keep that title for paid client work, and this is not.
+    //
+    // One entry for all current projects: two entries with the same heading and
+    // the same dates read as two jobs. Each bullet is the proof of one half of
+    // the intro's last line, in the same order: web3 frontends, then
+    // open-source tools. The projects are described, not named, and each
+    // description links to its project page.
     from: "2026",
-    role: "Open-source AI developer tools",
+    role: "Solana wallet dashboard and AI developer tools",
     org: "Personal projects",
-    // Picks up the intro's last line: the intro names the focus, this entry
-    // is the proof. One sentence like the entries below it; the tools are
-    // described, not named, and each description links to its project page.
-    detail: [
-      "Tools that fix where coding agents break: ",
-      { label: "structured, portable memory", href: "/projects/grounder" },
-      " you own, across sessions, machines and agents; ",
-      { label: "rules and skills", href: "/projects/playbook" },
-      " that standardize and optimize the development workflow; and ",
-      { label: "monitoring and alerts", href: "/projects/usage-bar" },
-      " for context, cost and plan limits.",
+    detail: "Designed, built and published as open source:",
+    highlights: [
+      [
+        "A ",
+        { label: "Solana wallet dashboard", href: "/projects/seance" },
+        " to view tokens, NFTs and transactions, send SOL and tokens, and sign messages, with a ",
+        { label: "public demo", href: "https://seance-dev.andrejkolic.com" },
+        " that comes with a test wallet.",
+      ],
+      [
+        "Tools that fix where coding agents break: ",
+        { label: "structured, portable memory", href: "/projects/grounder" },
+        " you own, across sessions, machines and agents; ",
+        { label: "rules and skills", href: "/projects/playbook" },
+        " that standardize and optimize the development workflow; and ",
+        { label: "monitoring and alerts", href: "/projects/usage-bar" },
+        " for context, cost and plan limits.",
+      ],
     ],
-    stack: ["AI", "Claude Code", "Cursor", "TypeScript", "Node"],
+    stack: [
+      "Web3",
+      "Solana Kit",
+      "React",
+      "TypeScript",
+      "TanStack Query",
+      "Zustand",
+      "Node",
+      "AI",
+      "Claude Code",
+      "Cursor",
+    ],
   },
   {
     // Dates and detail cut to the year and the job description on purpose:
@@ -62,7 +86,7 @@ const roles: Role[] = [
   },
   {
     // Kraken's entry is redacted, so this is the public proof of the "real-time
-    // crypto trading" in the intro. Kept apart from the AI tools entry so that
+    // crypto trading" in the intro. Kept apart from the current projects so that
     // proof is not buried. The starter it is built on is folded in, not listed:
     // a template next to production work would weaken the page. One year, not
     // a range: it was two short bursts of work, not a multi-year project.

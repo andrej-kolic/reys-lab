@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+/**
+ * A project's outbound links, one button each. The project page shows them
+ * twice: under the title, for the visitor who came to try the app or read the
+ * code, and after the write-up, for the one who finished it (#59).
+ */
+
+interface Props {
+  links: CollectionEntry<"projects">["data"]["links"];
+}
+
+const { links } = Astro.props;
+---
+
+<div class="flex flex-wrap gap-x-5 gap-y-3">
+  {
+    links.map((link) => (
+      <a href={link.url} class="btn-secondary">
+        {link.label}
+      </a>
+    ))
+  }
+</div>

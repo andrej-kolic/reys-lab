@@ -12,14 +12,12 @@ links:
     url: "https://rookie.andrejkolic.com"
 ---
 
+import LiveScreenshot from "../../components/LiveScreenshot.astro";
 import screenshot from "./rookie-trader/screenshot.webp";
 
-{/* Plain <img>, not <Image>: sharp is not installed. See ProjectCard. */}
-
-<img
-  src={screenshot.src}
-  width={screenshot.width}
-  height={screenshot.height}
+<LiveScreenshot
+  image={screenshot}
+  links={frontmatter.links}
   alt="The Rookie Trader page on BTC/USD: the ticker across the top, the order book on the left with asks, spread and bids, a one-hour candlestick chart with volume on the right, and the signed-in user's recent trades underneath."
 />
 

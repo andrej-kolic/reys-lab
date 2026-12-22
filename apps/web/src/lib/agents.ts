@@ -53,15 +53,16 @@ export async function llmsTxt(origin: URL) {
 
 /**
  * The entry's MDX source as plain Markdown: title and description on top, and
- * the MDX-only parts — imports, `{/* *\/}` comments, `<img>` elements whose
- * `src` is a JS expression — reduced to what an agent can read. An image
- * becomes its alt text, which on this site describes the picture in full.
+ * the MDX-only parts — imports, `{/* *\/}` comments, `<img>` and
+ * `<LiveScreenshot>` elements whose image is a JS expression — reduced to what
+ * an agent can read. An image becomes its alt text, which on this site
+ * describes the picture in full.
  */
 export function toMarkdown(entry: Entry) {
   const body = (entry.body ?? "")
     .replace(/^import .*\n/gm, "")
     .replace(/\{\/\*[\s\S]*?\*\/\}\n?/g, "")
-    .replace(/<img\b[\s\S]*?alt="([^"]*)"[\s\S]*?\/>/g, "*[Image: $1]*")
+    .replace(/<(?:img|LiveScreenshot)\b[\s\S]*?alt="([^"]*)"[\s\S]*?\/>/g, "*[Image: $1]*")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
   return `# ${entry.data.title}\n\n> ${entry.data.description}\n\n${body}\n`;

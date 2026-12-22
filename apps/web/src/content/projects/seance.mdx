@@ -19,14 +19,12 @@ links:
     url: "https://seance-dev.andrejkolic.com"
 ---
 
+import LiveScreenshot from "../../components/LiveScreenshot.astro";
 import screenshot from "./seance/screenshot.webp";
 
-{/* Plain <img>, not <Image>: sharp is not installed. See ProjectCard. */}
-
-<img
-  src={screenshot.src}
-  width={screenshot.width}
-  height={screenshot.height}
+<LiveScreenshot
+  image={screenshot}
+  links={frontmatter.links}
   alt="The Séance dashboard with the demo wallet connected on devnet: a balance of 1.5 SOL across the top, forms to send and to sign a message side by side, and below them the wallet's tokens and its recent transactions with amounts sent and received."
 />
 

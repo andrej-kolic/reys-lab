@@ -3,6 +3,7 @@ import type { GetStaticPaths } from "astro";
 import { getCollection, render } from "astro:content";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
+import ProjectLinks from "../../components/ProjectLinks.astro";
 import { forProject, href as experimentHref } from "../../lib/experiments";
 import { formatDate } from "../../lib/site";
 
@@ -90,6 +91,15 @@ const { links, logoFit, logoFrame } = project.data;
         ))
       }
     </div>
+    {
+      // Further from the tags than the tags are from the description, so the
+      // two rows do not read as one group.
+      links.length > 0 && (
+        <div class="mt-8">
+          <ProjectLinks links={links} />
+        </div>
+      )
+    }
   </header>
 
   <article class="prose pt-10">
@@ -152,16 +162,7 @@ const { links, logoFit, logoFrame } = project.data;
   {
     links.length > 0 && (
       <section class="mt-14 border-t border-divider pt-8">
-        <div class="flex flex-wrap gap-x-5 gap-y-3">
-          {links.map((link) => (
-            <a
-              href={link.url}
-              class="btn-secondary"
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
+        <ProjectLinks links={links} />
       </section>
     )
   }

@@ -1,0 +1,76 @@
+---
+import type { ImageMetadata } from "astro";
+import type { CollectionEntry } from "astro:content";
+import ExternalIcon from "./ExternalIcon.astro";
+
+/**
+ * The opening screenshot of a project that has a live site, linked to that
+ * site. Visitors click an app's screenshot expecting the app, and the label in
+ * the corner says that the click leaves this site (#59). A project without a
+ * live site uses a plain <img> instead.
+ *
+ * The address is the project's own "Live" link, so it is written once, in the
+ * frontmatter: `<LiveScreenshot links={frontmatter.links} … />`. A project
+ * without that link fails the build.
+ *
+ * A plain <img> inside, not <Image>: sharp is not installed. See ProjectCard.
+ */
+
+interface Props {
+  image: ImageMetadata;
+  links: CollectionEntry<"projects">["data"]["links"];
+  alt: string;
+}
+
+const { image, links, alt } = Astro.props;
+
+const live = links.find(({ label }) => label === "Live");
+if (!live) {
+  throw new Error('LiveScreenshot needs a link labelled "Live" in the project\'s frontmatter.');
+}
+---
+
+<a href={live.url} class="live-screenshot">
+  <img src={image.src} width={image.width} height={image.height} alt={alt} />
+  <span class="cue label">Open live<ExternalIcon /></span>
+</a>
+
+<style>
+  .live-screenshot {
+    position: relative;
+    display: block;
+  }
+
+  /* Accent on a surface is a gated pair ("link on a card"). */
+  .cue {
+    /* A word space in the label's font: one character plus its letter spacing.
+       The icon then stands as far from "live" as "live" does from "open". */
+    --icon-gap: calc(1ch + 0.2em);
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    border: 1px solid var(--lab-border);
+    border-radius: 0.25rem;
+    padding: 0.5rem 0.75rem;
+    background-color: var(--lab-surface);
+    color: var(--lab-accent);
+  }
+
+  /* Hidden until hover or keyboard focus, so it does not cover the app, and at
+     the top, because the bottom of a tall screenshot is often still below the
+     window when the pointer reaches it. A touch screen has no hover, so there
+     the label always shows, at the bottom, clear of the app's own header. */
+  @media (hover: hover) {
+    .cue {
+      top: 0.75rem;
+      bottom: auto;
+      opacity: 0;
+      transition: opacity 150ms;
+    }
+
+    .live-screenshot:hover .cue,
+    .live-screenshot:focus-visible .cue {
+      opacity: 1;
+    }
+  }
+</style>

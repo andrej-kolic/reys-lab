@@ -1,0 +1,40 @@
+---
+/**
+ * The flask that stands to the left of the site name in the header. The glass
+ * is drawn in the text's colour, so it follows the link's hover; the liquid is
+ * always the brand cyan. Hidden from screen readers because the name beside it
+ * already says where the link goes.
+ *
+ * It is taken out of the flow and centred on the nearest positioned parent,
+ * which leaves room for it with its own left padding. At 35px it is taller
+ * than the name, and in the flow it would make the header taller too.
+ */
+---
+
+<svg
+  viewBox="42 21 428 470"
+  width="31.9"
+  height="35"
+  class="absolute left-0 overflow-visible top-1/2 -translate-y-1/2"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="28"
+  aria-hidden="true"
+>
+  <path
+    stroke-linecap="round"
+    d="M138 35H183V188.09L60.15 370.99A24 24 0 0 0 63.1 401.34L131.73 469.97A24 24 0 0 0 148.7 477H363.3A24 24 0 0 0 380.27 469.97L448.9 401.34A24 24 0 0 0 451.85 370.99L329 188.09V35H374"
+  ></path>
+  {/* Two level marks, running in from the right wall of the neck. */}
+  <path d="M320 78H260M320 124H260" stroke-width="20"></path>
+  {
+    /* The gap between the liquid and the glass is as wide as the glass line.
+       The command prompt, ">_", says the lab is about code. It is cut out so
+       the header shows through: the light glass colour is too close to cyan. */
+  }
+  <path
+    d="M225 172H287V201L408.7 382.1L355.8 435H156.2L103.3 382.1L225 201ZM213 285.6L265.4 338L213 390.4L194.7 372L228.7 338L194.7 304ZM253.5 364.5H325.3V390.4H253.5Z"
+    class="fill-accent"
+    fill-rule="evenodd"
+    stroke="none"></path>
+</svg>

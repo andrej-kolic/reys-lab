@@ -18,25 +18,29 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft))
 ---
 
 <SiteLayout
-  title={site.name}
+  title={`${site.author} · Senior Software Engineer`}
   bare
-  description={`Portfolio and lab notes by ${site.author}.`}
+  description={`${site.author}, full-stack engineer in Berlin. Currently focused on web3 and open-source tools for coding agents; previously Kraken Pro and AtomicHub.`}
 >
   {/*
-    The hero name in flat ink: experiment 02's candidate A, the control, no
-    fill at all.
+    The heading is the author's name, not the site's: the header right above
+    already says Rey's Lab, and a recruiter is looking for a person (#67). It
+    is set in flat ink, experiment 02's candidate A, with no fill at all.
   */}
   <section class="pb-20">
     <p class="label !text-accent">{site.positioning}</p>
     <h1
       class="mt-4 font-display text-6xl leading-[1.02] font-bold tracking-tight text-balance sm:text-7xl"
     >
-      Rey&rsquo;s Lab
+      {site.author}
     </h1>
     <p class="mt-6 max-w-measure text-lg leading-relaxed text-muted text-pretty">
-      I build things and write down what they cost. Projects here come with the
-      tradeoff attached, not just a screenshot — and the site itself is kept in
-      the open, decision by dated decision, in the lab.
+      I&rsquo;m a full-stack engineer in Berlin, currently focused on web3, and
+      on open-source tools that make coding agents more reliable. Previously I
+      worked on large-scale products: the Kraken Pro trading platform, the
+      AtomicHub NFT marketplace, SEO software,{" "}
+      <span class="whitespace-nowrap">e-government</span> portals and national
+      lotteries.
     </p>
     <div class="mt-8 flex flex-wrap gap-x-5 gap-y-3">
       {/*
@@ -49,8 +53,8 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft))
         background. The secondary is a ring and never fills, in any state,
         because a filled secondary is a second primary.
       */}
-      <a href="/projects" class="btn-primary">See the work</a>
-      <a href={`mailto:${site.email}`} class="btn-secondary">Get in touch</a>
+      <a href="/projects" class="btn-primary">See projects</a>
+      <a href="/cv" class="btn-secondary">Read my CV</a>
     </div>
   </section>
 

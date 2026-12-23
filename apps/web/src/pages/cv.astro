@@ -9,44 +9,68 @@ import { site } from "../lib/site";
 
 // Set by hand to the last date this page's text changed, not the build date,
 // which would move on every deploy and claim edits that never happened.
-const updated = "2026-11-10";
+const updated = "2026-12-23";
 
 const intro = [
   "I build systems that carry real businesses at scale: from national lotteries and sports betting, through e-government and SEO, to NFT marketplaces and real-time crypto trading. I go after the hard part: the architecture that decides if a product survives its own growth, whether I'm writing the code or leading the team that does.",
-  "Currently focusing on agentic development and building open-source tools that make it reliable on production codebases.",
+  "Currently focusing on web3 products, and on open-source tools that make agentic development reliable on production codebases.",
 ];
 
 const roles: Role[] = [
   {
     // "Personal projects" rather than "Independent Software Engineer": resume
     // guides keep that title for paid client work, and this is not.
+    //
+    // One entry for all current projects: two entries with the same heading and
+    // the same dates read as two jobs. Each bullet is the proof of one half of
+    // the intro's last line, in the same order: web3 products, then
+    // open-source tools. The projects are described, not named, and each
+    // description links to its project page.
     from: "2026",
-    role: "Open-source AI developer tools",
+    role: "Web3 and AI tools",
     org: "Personal projects",
-    // Picks up the intro's last line: the intro names the focus, this entry
-    // is the proof. One sentence like the entries below it; the tools are
-    // described, not named, and each description links to its project page.
-    detail: [
-      "Tools that fix where coding agents break: ",
-      { label: "structured, portable memory", href: "/projects/grounder" },
-      " you own, across sessions, machines and agents; ",
-      { label: "rules and skills", href: "/projects/playbook" },
-      " that standardize and optimize the development workflow; and ",
-      { label: "monitoring and alerts", href: "/projects/usage-bar" },
-      " for context, cost and plan limits.",
+    detail: "Designed, built and published as open source:",
+    highlights: [
+      [
+        "A ",
+        { label: "Solana wallet dashboard", href: "/projects/seance" },
+        " to view tokens, NFTs and transactions, send SOL and tokens, and sign messages. The ",
+        { label: "live app", href: "https://seance.andrejkolic.com" },
+        " also links to a demo for visitors without a wallet.",
+      ],
+      [
+        "Tools that fix where coding agents break: ",
+        { label: "structured, portable memory", href: "/projects/grounder" },
+        " you own, across sessions, machines and agents; ",
+        { label: "rules and skills", href: "/projects/playbook" },
+        " that standardize and optimize the development workflow; and ",
+        { label: "monitoring and alerts", href: "/projects/usage-bar" },
+        " for context, cost and plan limits.",
+      ],
     ],
-    stack: ["AI", "Claude Code", "Cursor", "TypeScript", "Node"],
+    stack: [
+      "Web3",
+      "Solana Kit",
+      "React",
+      "TypeScript",
+      "TanStack Query",
+      "Zustand",
+      "Node",
+      "AI",
+      "Claude Code",
+      "Cursor",
+    ],
   },
   {
-    // Dates and detail cut to the year and the job description on purpose:
-    // the role is under NDA, and the note below says so on the page.
+    // The role is under NDA. The detail names only the work that is fine to
+    // publish, the same as in the PDF, and the note says that the rest is left out.
     from: "2026",
     to: "2026",
     role: "Senior Software Engineer",
     org: "Kraken / Payward, Berlin",
     detail:
-      "Frontend systems for a cryptocurrency exchange, built to stay fast and fault tolerant. Took part in architecture and technical strategy, delivered projects from start to launch, and mentored engineers through code review.",
-    note: "Details redacted: this work is covered by non-disclosure agreements.",
+      "Improved the core trading flow of Kraken Pro, the exchange’s web platform for active traders, and developed in-chart trading on top of the TradingView integration. Took part in architecture and technical strategy, and mentored engineers through code review.",
+    note: "Further details omitted: this work is covered by non-disclosure agreements.",
     stack: [
       "TypeScript",
       "React",
@@ -61,31 +85,36 @@ const roles: Role[] = [
     ],
   },
   {
-    // Kraken's entry is redacted, so this is the public proof of the "real-time
-    // crypto trading" in the intro. Kept apart from the AI tools entry so that
-    // proof is not buried. The starter it is built on is folded in, not listed:
-    // a template next to production work would weaken the page. One year, not
-    // a range: it was two short bursts of work, not a multi-year project.
-    from: "2026",
+    // The dates are the career break's, November 2024 to January 2026, not the
+    // project's: work on the trading client started in it and still goes on.
+    //
+    // Most of the Kraken work is under NDA, so the trading client is the public
+    // proof of the "real-time crypto trading" in the intro. The starter it is
+    // built on is folded in, not listed: a template next to production work
+    // would weaken the page.
+    from: "2024",
     to: "2026",
-    role: "Real-time trading client",
-    org: "Personal projects",
-    detail: [
-      "Live Kraken market data, plus your balances, orders and trades, in one ",
-      { label: "browser page", href: "https://rookie.andrejkolic.com" },
-      ". Layered architecture around a framework-free domain model, live data as RxJS streams, and sign-in through stateless, encrypted tokens on a serverless AWS proxy. Built on my own ",
-      {
-        label: "monorepo starter template",
-        href: "https://github.com/andrej-kolic/turborepo-react-starter",
-      },
-      ".",
+    role: "Personal projects and learning",
+    org: "Career break",
+    detail: "Took time to learn, and started a project I still develop:",
+    highlights: [
+      [
+        "A real-time trading client: live Kraken market data, plus your balances, orders and trades, in one ",
+        { label: "browser page", href: "https://rookie.andrejkolic.com" },
+        ". Layered architecture around a framework-free domain model, live data as RxJS streams, and sign-in through stateless, encrypted tokens on a serverless AWS proxy. Built on my own ",
+        {
+          label: "monorepo starter template",
+          href: "https://github.com/andrej-kolic/turborepo-react-starter",
+        },
+        ".",
+      ],
     ],
     stack: ["React", "TypeScript", "RxJS", "WebSockets", "Turborepo", "Storybook", "AWS"],
   },
   {
     from: "2023",
     to: "2024",
-    role: "Senior Software Engineer",
+    role: "Senior Frontend Engineer",
     org: "Pink.gg / Spielworks, Berlin",
     detail:
       "Built and scaled AtomicHub, a leading NFT marketplace on the WAX and EOS blockchains. Added IMX, Polygon and Immutable zkEVM, merged the separate per-chain sites into one multi-chain marketplace, and carried it through the acquisition by Spielworks.",
@@ -97,7 +126,7 @@ const roles: Role[] = [
     role: "Senior Software Engineer",
     org: "Searchmetrics, Berlin",
     detail:
-      "Replaced a legacy SEO system with a React single-page app on microservices, then split the frontend into micro-frontends with Module Federation. Embedded an analytics module that increased sales, and built single sign-on across the company’s products.",
+      "Replaced a legacy SEO system with a React single-page app on microservices, then split the frontend into micro-frontends with Module Federation. Developed Java microservices with Spring Boot, including a hierarchical tagging system for complex datasets on PostgreSQL. Embedded an analytics module that increased sales, and built single sign-on across the company’s products.",
     stack: [
       "React",
       "TypeScript",
@@ -106,7 +135,7 @@ const roles: Role[] = [
       "Node.js",
       "Module Federation",
       "Java",
-      "Spring",
+      "Spring Boot",
       "PostgreSQL",
       "AWS",
       "OAuth2",

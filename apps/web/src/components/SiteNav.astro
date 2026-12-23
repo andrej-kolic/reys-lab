@@ -28,29 +28,17 @@ const path = Astro.url.pathname;
       copying the nav's warm underline at a size it was not drawn for.
     */}
     {/*
-      The site is unfinished, so the header says so next to the name, on
-      every page. Small and dim so it never competes with the wordmark: dim
-      is the faintest text colour the gate measures (6.52:1 on the page).
-      Outside the link, so it is not read as part of the name.
-
-      On a phone it sits under the name at 11px, with the flask to the left of
-      both lines, so the nav keeps its row down to 375px. That fits by about
-      7px, and only because the row's gap drops to 4px and the nav links' side
-      padding to 8px on a phone. Beside the name, it pushed the nav onto a
-      second row below about 450px.
+      The left padding holds the flask. With it, the nav keeps its row down to
+      375px, with about 7px to spare, and only because the row's gap drops to
+      4px and the nav links' side padding to 8px on a phone.
     */}
-    <div
-      class="relative flex flex-col pl-9 sm:flex-row sm:items-baseline sm:gap-3 sm:pl-10"
+    <a
+      href="/"
+      aria-current={isHome(path) ? "page" : undefined}
+      class="group relative pl-10 font-display text-xl font-medium tracking-tight transition-colors duration-150 hover:text-accent sm:pl-11"
     >
-      <a
-        href="/"
-        aria-current={isHome(path) ? "page" : undefined}
-        class="font-display text-xl font-medium tracking-tight transition-colors duration-150 hover:text-accent"
-      >
-        <LogoMark />{site.name}
-      </a>
-      <span class="text-[11px] leading-4 text-dim sm:text-sm">[in development]</span>
-    </div>
+      <LogoMark />{site.name}
+    </a>
 
     {/*
       Each link pads its own hit area to about 40px tall; the negative margins

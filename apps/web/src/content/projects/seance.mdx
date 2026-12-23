@@ -1,9 +1,9 @@
 ---
 title: "Séance"
-description: "A Solana wallet dashboard: connect a wallet to see its balance, tokens, NFTs and transactions, send SOL and tokens, and sign messages"
+description: "A Solana wallet dashboard: see your tokens, NFTs and what each transaction sent or received, send SOL and tokens, or try the demo with no wallet installed"
 order: 1
 stack: ["Solana Kit", "TanStack Query", "React", "TypeScript"]
-status: "Live"
+status: "Live on Solana mainnet"
 thumbnail: "./seance/thumbnail.webp"
 logo: "./seance/logo.svg"
 # The flame fills 58 of the file's 64 units, with 3 empty below it. These make
@@ -56,11 +56,11 @@ automated tests use the same fake answers.
 ## The tradeoffs
 
 **A small proxy, for mainnet only.** Mainnet needs a provider's API key, and a key in the page
-is public. [seance-api](https://github.com/andrej-kolic/seance-api) keeps the key on the
-server and forwards only the calls the app makes. It can't carry the live connection that
-confirms a send, so that goes through PublicNode, a free service with no guarantee. When it
-is down, a transfer still lands; the page says it could not confirm it and links to the
-explorer, rather than calling it failed.
+is public. [seance-api](https://github.com/andrej-kolic/seance-api) runs serverless on AWS,
+keeps the key there and forwards only the calls the app makes. It can't carry the live
+connection that confirms a send, so that goes through PublicNode, a free service with no
+guarantee. When it is down, a transfer still lands; the page says it could not confirm it and
+links to the explorer, rather than calling it failed.
 
 **The older transaction format.** The Solana library builds the new version 1 transactions by
 default. Phantom's Chrome extension failed to sign them and Ledger can't, so every send uses

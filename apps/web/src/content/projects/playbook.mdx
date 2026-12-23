@@ -1,9 +1,9 @@
 ---
 title: "Playbook"
-description: "One repo of agent rules and skills, generated into Claude Code, Cursor and other coding agents, so every project gets the same instructions from a single source"
+description: "A structured dev workflow for coding agents: skills to research, review and take an issue to a pull request, and one standard for commits, tests and security in every project"
 order: 4
-stack: ["rulesync", "Markdown", "Node", "AI"]
-status: "GitHub repo"
+stack: ["Markdown", "Node", "rulesync", "AI"]
+status: "7 skills · 8 rules"
 thumbnail: "./playbook/thumbnail.webp"
 links:
   - label: "Repository"
@@ -12,51 +12,100 @@ links:
 
 <div class="code-shot">
 
-```md title=".rulesync/rules/git.md"
----
-root: false
-targets: ["claudecode", "cursor"]
-description: "Git commit conventions: message format…"
-globs: []
-cursor:
-  alwaysApply: true
----
+```sh title="Example dev workflow" wrap
+> start issue 12
+x-issue-to-pr creates the branch, assigns you, sets "In progress"
 
-<!-- playbook:git v5 (2026-10-08) — when to commit isn't inferred from a change instruction -->
-<!-- source: andrej-kolic/playbook .rulesync/rules/git.md; edits elsewhere are overwritten -->
+> research which chart library to use
+x-research compares the options and recommends one
 
-# Git Commit Conventions
-Governs commit message content, commit granularity…
+# you and the agent write the code, with commit and test rules loaded
+
+/x-review-with-cursor-loop
+# a second AI model, in Cursor, reviews what the first one wrote
+# the agent checks each finding, fixes the real ones, up to 3 rounds
+
+> open a PR
+x-issue-to-pr writes the description, opens the PR, sets "In review"
 ```
 
 </div>
 
 ## The problem
 
-Each coding agent reads its instructions from its own place: Claude Code from
-`.claude/rules/`, Cursor from `.cursor/rules/`, others from their own folders. Keeping
-commit, testing and writing rules by hand in every project and every agent means the copies
-drift, and a stale one keeps applying without anyone noticing.
+A coding agent doesn't know how you work: how to split commits, what deserves a test, how
+an issue becomes a pull request, how long an answer should be. Without written instructions,
+you explain it again in every project, or accept whatever the agent does by default.
+
+Writing the instructions down in each project brings the next problem. Each agent reads them
+from its own place: Claude Code from `.claude/rules/`, Cursor from `.cursor/rules/`, others
+from their own folders. Kept by hand, the copies drift, and a stale one keeps applying
+without anyone noticing.
 
 ## The approach
 
-Rules and skills are written once, under `.rulesync/`, and
-[rulesync](https://github.com/dyoshikawa/rulesync) generates each agent's copy from them.
-Skills install once per machine, with `pnpm dlx github:andrej-kolic/playbook skills`, and
-work in every project — `x-issue-to-pr`, for one, takes a GitHub issue through branch and
-pull request. Rules install per project, with `… playbook rules`, and the project commits
-them, so cloud sessions and review bots get them without an install step and a rule change
-shows up in review.
+Playbook keeps your agents' instructions in one place. You write a rule or a skill once, as
+a Markdown file, and reuse it in all your repos and coding agents. To change it, you edit
+that one file and update the copies.
 
-Every generated file starts with a `playbook:<name> vN (date)` line, so a stale copy is
-visible to anyone who opens it, and a source line that says where to edit instead.
+**Skills run a step of the work.** `x-issue-to-pr` takes a GitHub issue through branch and
+pull request, `x-research` compares options and recommends one, and
+`x-review-with-cursor-loop` has Cursor review the branch while Claude Code checks and fixes
+what it finds. The first two start on their own when you ask for that step in plain words;
+the review runs only when you call it by name. Skills install once per machine and work in
+every project.
+
+**Rules set the standard** for commits, tests, security, docs and decision records. They
+are committed to each project's repo, so they work in the cloud too: a cloud session or a
+review bot has them as soon as it checks out the code.
+
+**Two of the rules are about how the agent talks to you.** `conversation-style` tells it to
+open with the answer, then go from the overview to the details. `concision` sets line
+limits: 10 for a chat reply, 3 for a commit message's body.
+
+**Every copy has a version and can be checked.** It starts with its version, the date and
+where to edit it. `pnpm rules:outdated` lists the rules that have changed since, and
+`pnpm rules:check` fails if a copy was edited by hand, so CI can catch it.
+
+```md title=".claude/rules/git.md" wrap
+<!-- playbook:git v7 (2026-11-13) — subject: 50 a target, 72 the limit -->
+<!-- source: andrej-kolic/playbook .rulesync/rules/git.md; edits elsewhere are overwritten -->
+
+# Git Commit Conventions
+…
+1. **One logical change per commit** — If describing a commit needs "and" to join two unrelated changes, split it. …
+…
+3. **Imperative mood, no trailing period** — "Fix the race condition," not "Fixed" or "Fixes." Read the subject as completing "This commit will ___."
+…
+6. **Never vague** — "update files," "fix bug," "misc changes" say nothing a person can search for or revert against. Name the actual thing that changed.
+```
+
+The copies are generated with [rulesync](https://github.com/dyoshikawa/rulesync).
+
+## Does it work?
+
+**Reviews find more bugs.** I planted 15 bugs in a test change and measured what Cursor
+found. Two added sentences in the review prompt took it from 6 bugs to all 15, for a third
+more cost per review. The full story is in
+[Claude, review with Cursor](/blog/claude-review-with-cursor/).
+
+**It runs in real projects.** The rules are installed in seven of my other repos, this site
+included, and 148 automated tests run on Linux, macOS and Windows.
 
 ## The tradeoffs
 
-**Snapshots, not links.** A generated copy doesn't update itself. After a rule changes, a
-project keeps applying the old text until it runs `pnpm rules:update`; `pnpm rules:outdated`
-lists the rules that changed, but nothing updates them on its own.
+**Copies don't update themselves.** After a rule changes, a project keeps using the old text
+until someone runs `pnpm rules:update` there.
 
-**Only hosts a skill runs in.** A skill lists the agents it is actually used in, not every
-agent rulesync can target. A skill that calls Cursor's CLI from Claude Code is not a Cursor
-skill.
+**Not every skill works in every agent.** A skill installs only for the agents I have used it
+in. `x-review-with-cursor-loop`, for example, runs in Claude Code and asks Cursor for the
+review, so it isn't installed in Cursor.
+
+## What I would do differently
+
+Check that agents follow the rules, not just that the rules load. I wrote rules for five
+weeks before checking real sessions for rule breaks. Rules load once and fade as a session
+gets longer. My first fix was to resend them with every request, as a Claude Code output
+style. Then I measured 1,226 replies: late in a session, the share of replies over the
+10-line limit had gone from 11% to 13%, so the fix hadn't worked. Now a hook adds a one-line
+reminder to every message I send.

@@ -1,8 +1,8 @@
 ---
 title: "Grounder"
-description: "A CLI that links a project to a local markdown vault, so an agent keeps its memory between sessions instead of starting cold every time"
+description: "One structured memory for all your coding agents: plans, notes and session history you can search, version with git, and pick up in Cursor, Claude Code or on another laptop"
 order: 2
-stack: ["VS Code API", "Node", "TypeScript", "AI"]
+stack: ["TypeScript", "Node", "VS Code API", "AI"]
 status: "On npm · VS Code Marketplace"
 thumbnail: "./grounder/diagram.svg"
 logo: "./grounder/logo.svg"
@@ -23,6 +23,7 @@ links:
 
 import diagram from "./grounder/diagram.svg";
 import demo from "./grounder/demo.gif";
+import extension from "./grounder/extension.gif";
 
 {/* Plain <img>, not <Image>: sharp is not installed. See ProjectCard. */}
 
@@ -44,12 +45,22 @@ I wasn't the only one losing it. In
 [claude-code#39961](https://github.com/anthropics/claude-code/issues/39961) a user reports
 spending 50–75% of their session time redoing work across sessions.
 
+Switching makes it worse. I move between Cursor, Claude Code and two laptops, and a plan
+that lives in one tool or on one machine is gone on the other.
+
 ## The approach
 
 The project gets a two-line `.grounder.json` pointing at a folder in a markdown vault I
 already keep. Plans, notes and session summaries are plain files in that folder, so they
 open, diff and delete without Grounder installed. A handful of agent commands read and write
 them — only when asked.
+
+Each kind of file has a fixed shape. A plan is one living file, updated in place across
+sessions. Notes and session summaries are dated, and each one is a new file. All of them
+can be tagged with topics, and one search covers them all.
+
+The vault is just a folder, so git can give it version history and carry it to another
+laptop. A plan started in Cursor on one continues in Claude Code on the other.
 
 There is no MCP server, nothing hosted, no vector database and no background process. Those
 were cut on purpose: reading and writing vault files is a solved problem with plenty of
@@ -60,6 +71,16 @@ tools already; the missing part was an opinionated workflow on top of it.
   width={demo.width}
   height={demo.height}
   alt="A typical agent session: the session-start reminder, then loading the last saved session, saving a plan, searching the vault, writing a note and saving a session summary."
+/>
+
+A VS Code extension shows the project's plans, notes and session summaries in the sidebar.
+Drag one into Cursor's or Claude Code's chat and the agent has it as context.
+
+<img
+  src={extension.src}
+  width={extension.width}
+  height={extension.height}
+  alt="The Grounder sidebar in Cursor lists one note, one handoff and one plan; the plan is dragged into the chat box next to it and attached as context."
 />
 
 ## The tradeoffs

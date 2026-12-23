@@ -12,12 +12,10 @@
  */
 
 export const site = {
-  /* A typographic apostrophe, not a straight one. The hero has always set the
-     name with \u2019 and the wordmark with \u0027, so the two rendered the same
-     words differently on the same page, about 200px apart. */
+  /* A typographic apostrophe, not a straight one. */
   name: "Rey\u2019s Lab",
   author: "Andrej Kolić",
-  positioning: "Software engineer · Full stack · Open source tools, lately for coding with AI",
+  positioning: "Software engineer · Web3 · AI tools",
   email: "andrej.kolic@gmail.com",
   github: "https://github.com/andrej-kolic",
   repo: "https://github.com/andrej-kolic/reys-lab",

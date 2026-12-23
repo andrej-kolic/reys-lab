@@ -1,9 +1,9 @@
 ---
 title: "Rookie Trader"
-description: "Live Kraken market data and your own Kraken account in one browser page: ticker, order book, candlestick chart, balances, orders and trades"
+description: "Kraken in real time on one browser page: order book, ticker and candlestick chart, next to your own balances, orders and trades"
 order: 3
-stack: ["Kraken API", "RxJS", "React", "TypeScript"]
-status: "Live"
+stack: ["Kraken API", "RxJS", "React", "TypeScript", "AWS"]
+status: "Live · No account required"
 thumbnail: "./rookie-trader/thumbnail.webp"
 links:
   - label: "Repository"
@@ -43,14 +43,17 @@ seconds after a dropped connection and lets components that want the same data s
 subscription. Switching pairs drops the old pair's data, so one pair's book never shows
 under another's name.
 
-The same core is bundled three ways — Vite, Webpack and ESBuild — to compare the tools on
-one real app. Placing and cancelling orders is not built yet.
+The project is a monorepo built on my own
+[starter template](https://github.com/andrej-kolic/turborepo-react-starter). The same core is
+bundled three ways — Vite, Webpack and ESBuild — to compare the tools on one real app.
+Placing and cancelling orders is not built yet.
 
 ## The tradeoffs
 
 **A small backend, for sign-in only.** Five ways around the CORS block were weighed: a
 proxy, a browser extension, a desktop app, paper trading on public data, and a local
-development proxy. The proxy won because it keeps this a web page with a real account. It
+development proxy. The proxy won because it keeps this a web page with a real account.
+Mine, [rookie-api](https://github.com/andrej-kolic/rookie-api), runs serverless on AWS and
 stores nothing: it encrypts the API key into a token that is the session, and trades that
 token for a short-lived Kraken WebSocket token. Balances, orders and trades then stream
 straight from Kraken, since WebSockets are not subject to CORS.

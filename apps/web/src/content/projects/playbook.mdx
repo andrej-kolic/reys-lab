@@ -44,9 +44,9 @@ without anyone noticing.
 
 ## The approach
 
-Write it once, reuse it everywhere. Each rule and skill is one Markdown file in the Playbook
-repo. Every agent gets its own copy, generated from that file, and changes are made only in
-the original.
+Playbook keeps your agents' instructions in one place. You write a rule or a skill once, as
+a Markdown file, and reuse it in all your repos and coding agents. To change it, you edit
+that one file and update the copies.
 
 **Skills run a step of the work.** `x-issue-to-pr` takes a GitHub issue through branch and
 pull request, `x-research` compares options and recommends one, and
@@ -81,16 +81,17 @@ The copies are generated with [rulesync](https://github.com/dyoshikawa/rulesync)
 
 ## The tradeoffs
 
-**Snapshots, not links.** A generated copy doesn't update itself. After a rule changes, a
-project keeps applying the old text until someone runs `pnpm rules:update` there.
+**Copies don't update themselves.** After a rule changes, a project keeps using the old text
+until someone runs `pnpm rules:update` there.
 
-**Only hosts a skill runs in.** A skill lists the agents it is actually used in, not every
-agent rulesync can target. A skill that calls Cursor's CLI from Claude Code is not a Cursor
-skill.
+**Not every skill works in every agent.** A skill installs only for the agents I have used it
+in. `x-review-with-cursor-loop`, for example, runs in Claude Code and asks Cursor for the
+review, so it isn't installed in Cursor.
 
 ## What I would do differently
 
 Check that agents follow the rules, not just that the rules load. I wrote rules for five
 weeks before checking real sessions for rule breaks. Rules load once and fade as a session
-gets longer. Resending them as an output style didn't stop that, so the next attempt was a
-reminder with every message.
+gets longer. Resending them as an output style didn't stop that, so now a Claude Code hook
+adds one line to every message I send: "Always respect every rule of communication:
+conversation-style and concision, in full."

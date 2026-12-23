@@ -54,6 +54,16 @@ export interface Experiment {
 
 export const experiments: Experiment[] = [
   {
+    number: "08",
+    slug: "08-the-favicon",
+    title: "The favicon",
+    status: "settled",
+    date: "2026-12-23",
+    project: "reys-lab",
+    summary:
+      "How much of the header's flask to keep in a browser tab, at 16px. Four candidates, each with less detail than the last: the full logo, no bubbles or ticks, no prompt, and one colour. D won: glass and liquid only, both cyan, with a thicker line.",
+  },
+  {
     number: "07",
     slug: "07-current-roles",
     title: "Current roles",

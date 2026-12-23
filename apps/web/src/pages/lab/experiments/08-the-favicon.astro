@@ -1,0 +1,231 @@
+---
+import LabLayout from "../../../layouts/LabLayout.astro";
+import Section from "../../../components/lab/Section.astro";
+
+/**
+ * How much of the header flask survives in a browser tab, where it is drawn
+ * at 16px. Each candidate removes detail from the one before it.
+ *
+ * One variable: the detail. Held: the flask's tilt and, from B on, its drawing.
+ *
+ * The control keeps the header's glass line, 28 units wide, which is under a
+ * pixel at 16px. The other three share a 48-unit line, about 1.5px. In both
+ * drawings the gap between the glass and the liquid is as wide as the line, so
+ * the thicker line leaves less liquid, and B's prompt is drawn at three
+ * quarters of its size to fit. The thicker line is rounded at every corner
+ * and end, and the neck is narrower and shorter. The sides slope at 45 degrees,
+ * so they meet the lower walls at a right angle and, once the flask is tilted,
+ * run level and upright. Those two corners keep the header's 24-unit curve. The
+ * box fits the drawing exactly.
+ *
+ * A tab strip can be dark or light, whatever the site looks like. The pale
+ * glass cannot be seen on a light one, so there the glass is deep blue, a
+ * darker step of the same cyan scale. A favicon can make this switch itself
+ * with prefers-color-scheme. The single-colour candidate is cyan on both.
+ *
+ * The drawing is copied from LogoMark.astro as it stood when this opened,
+ * rather than imported, because that component draws one version and is
+ * positioned for the header. The copy is a record, not a second source of
+ * truth.
+ */
+
+const opened = "2026-12-23";
+const settled = "2026-12-23";
+
+/** The header's drawing, for the control. */
+const header = {
+  viewBox: "-253.2 128.7 489.2 489.2",
+  line: 28,
+  join: "miter",
+  glass:
+    "M134.5 71H183V188.09L60.15 370.99A24 24 0 0 0 63.1 401.34L131.73 469.97A24 24 0 0 0 148.7 477H363.3A24 24 0 0 0 380.27 469.97L448.9 401.34A24 24 0 0 0 451.85 370.99L329 188.09V71H377.5",
+  liquid: "M-181.3 340.1H65.8L60.8 345.1L18.8 559.2H-56L-197.1 418V343.2Z",
+  /** The ">_" cut out of the liquid. */
+  prompt:
+    "M-96.3 378.8L-49.1 426L-96.3 473.2L-112.8 456.6L-82.2 426L-112.8 395.4ZM-59.9 449.9H4.8V473.2H-59.9Z",
+} as const;
+/** The same flask with a thicker line, for every other candidate. */
+const thick = {
+  viewBox: "-254.4 160.6 455.9 455.9",
+  line: 48,
+  join: "round",
+  glass: "M162 99H208V200L58.1 349.9A24 24 0 0 0 58.1 383.9L151.2 477H360.8L453.9 383.9A24 24 0 0 0 453.9 349.9L304 200V99H350",
+  liquid: "M-158.4 360.5H1.5V520.4H-52.3L-158.4 414.3Z",
+  prompt:
+    "M-97.7 392.6L-62.3 428L-97.7 463.4L-110.1 451L-87.2 428L-110.1 405.1ZM-70.4 445.9H-21.9V463.4H-70.4Z",
+} as const;
+
+const record = [
+  { label: "Opened", value: opened },
+  { label: "Settled", value: settled },
+  { label: "Result", value: "D" },
+  { label: "Variable", value: "detail" },
+  { label: "Candidates", value: "4, incl. control" },
+  { label: "Held", value: "tilt · B–D drawing" },
+];
+
+const candidates = [
+  {
+    name: "A · The header logo",
+    claim: "The control. Bubbles, ticks and prompt.",
+    note: "Everything the header draws, scaled down to a tab.",
+    drawing: header,
+    extras: true,
+    prompt: true,
+    oneColour: false,
+  },
+  {
+    name: "B · No bubbles or ticks",
+    claim: "Thicker, rounded line; narrower neck; prompt kept.",
+    note: "Keeps the “>_”, the one part that says the lab is about code.",
+    drawing: thick,
+    extras: false,
+    prompt: true,
+    oneColour: false,
+  },
+  {
+    name: "C · No prompt either",
+    claim: "B, without the “>_”.",
+    note: "Two shapes in two colours. The liquid is a solid block.",
+    drawing: thick,
+    extras: false,
+    prompt: false,
+    oneColour: false,
+  },
+  {
+    name: "D · One colour",
+    claim: "C, with the glass in the liquid’s cyan.",
+    note: "The same file works on dark and light tabs, with no colour switch.",
+    drawing: thick,
+    extras: false,
+    prompt: false,
+    oneColour: true,
+  },
+];
+
+const strips = [
+  { name: "Dark tab", bg: "#35363a", ink: "#e8eaed", glass: "var(--cool-12)" },
+  { name: "Light tab", bg: "#ffffff", ink: "#202124", glass: "var(--cool-7)" },
+];
+
+const sizes = [128, 32, 16];
+---
+
+<LabLayout
+  title="The favicon"
+  intro="The header’s flask has bubbles, ticks and a prompt, and a browser tab gives it 16 pixels. How much of it to keep there."
+  kind="experiment"
+  slug="08-the-favicon"
+>
+  <Section id="record" rule={false} title="Record" note="Settled. The page is frozen; the losing candidates stay as they were.">
+    <dl
+      class="grid grid-cols-2 grid-ruled overflow-hidden rounded-xl border border-border sm:grid-cols-3"
+    >
+      {
+        record.map((item) => (
+          <div class="bg-surface px-4 py-4">
+            <dt class="label">{item.label}</dt>
+            <dd class="mt-2 font-mono text-sm tracking-tight text-ink">
+              {item.value}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </Section>
+
+  <Section
+    id="candidates"
+    title="Candidates"
+    note="Each at 128, 32 and 16px, on a dark and a light tab colour."
+  >
+    <div class="space-y-6">
+      {
+        candidates.map((candidate) => (
+          <article class="overflow-hidden rounded-xl border border-border bg-surface">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-border px-5 py-3">
+              <h3 class="label !text-ink">{candidate.name}</h3>
+              <p class="font-mono text-xs tracking-tight text-dim">
+                {candidate.claim}
+              </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2">
+              {strips.map((strip) => (
+                <div
+                  class="px-5 py-8"
+                  style={{ backgroundColor: strip.bg, color: strip.ink }}
+                >
+                  <p class="font-mono text-xs">{strip.name}</p>
+                  <div class="mt-5 flex items-end gap-6">
+                    {sizes.map((size) => (
+                      <svg
+                        viewBox={candidate.drawing.viewBox}
+                        width={size}
+                        height={size}
+                        class="shrink-0 overflow-visible"
+                        fill="none"
+                        stroke={
+                          candidate.oneColour
+                            ? "var(--lab-accent)"
+                            : strip.glass
+                        }
+                        stroke-width={candidate.drawing.line}
+                        aria-hidden="true"
+                      >
+                        <g transform="rotate(45)">
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin={candidate.drawing.join}
+                            d={candidate.drawing.glass}
+                          />
+                          {candidate.extras && (
+                            <path
+                              stroke-linecap="round"
+                              stroke-width="21"
+                              d="M192 99.5H248.5M192 141.5H248.5"
+                            />
+                          )}
+                        </g>
+                        <path
+                          d={
+                            candidate.drawing.liquid +
+                            (candidate.prompt ? candidate.drawing.prompt : "")
+                          }
+                          class="fill-accent"
+                          fill-rule="evenodd"
+                          stroke="none"
+                        />
+                        {candidate.extras && (
+                          <g class="fill-accent" stroke="none">
+                            <circle cx="171" cy="203" r="14" />
+                            <circle cx="222" cy="182" r="14" />
+                            <circle cx="206" cy="133" r="14" />
+                          </g>
+                        )}
+                      </svg>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div class="border-t border-border px-5 py-4">
+              <p class="max-w-measure text-sm leading-relaxed text-muted">
+                {candidate.note}
+              </p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section id="result" title="Result" note="Filled in by looking.">
+    <p class="max-w-measure leading-relaxed text-muted">
+      <strong class="font-semibold text-ink">D</strong>, settled {settled}: glass
+      and liquid, both in the brand cyan, the same on dark and light tabs. The
+      cost is that it is fainter on white than C’s deep blue glass.
+    </p>
+  </Section>
+</LabLayout>

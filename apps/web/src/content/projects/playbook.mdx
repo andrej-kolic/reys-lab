@@ -3,7 +3,7 @@ title: "Playbook"
 description: "A structured dev workflow for coding agents: skills to research, review and take an issue to a pull request, and one standard for commits, tests and security in every project"
 order: 4
 stack: ["Markdown", "Node", "rulesync", "AI"]
-status: "GitHub repo"
+status: "7 skills · 8 rules"
 thumbnail: "./playbook/thumbnail.webp"
 links:
   - label: "Repository"
@@ -12,21 +12,21 @@ links:
 
 <div class="code-shot">
 
-```sh title="Issue to pull request"
-/x-issue-to-pr start 12
-# branch for #12, "In progress"
+```sh title="Example dev workflow" wrap
+> start issue 12
+x-issue-to-pr creates the branch, assigns you, sets "In progress"
 
-/x-research "which chart library"
-# compares options, recommends one
+> research which chart library to use
+x-research compares the options and recommends one
 
-# you and the agent write the code,
-# commit and test rules are loaded
+# you and the agent write the code, with commit and test rules loaded
 
 /x-review-with-cursor-loop
-# Cursor reviews, the agent fixes
+# a second AI model, in Cursor, reviews what the first one wrote
+# the agent checks each finding, fixes the real ones, up to 3 rounds
 
-/x-issue-to-pr finish
-# opens a PR that closes #12
+> open a PR
+x-issue-to-pr writes the description, opens the PR, sets "In review"
 ```
 
 </div>
@@ -51,15 +51,13 @@ that one file and update the copies.
 **Skills run a step of the work.** `x-issue-to-pr` takes a GitHub issue through branch and
 pull request, `x-research` compares options and recommends one, and
 `x-review-with-cursor-loop` has Cursor review the branch while Claude Code checks and fixes
-what it finds. Skills install once per machine, with
-`pnpm dlx github:andrej-kolic/playbook skills`, and work in every project.
+what it finds. The first two start on their own when you ask for that step in plain words;
+the review runs only when you call it by name. Skills install once per machine and work in
+every project.
 
 **Rules set the standard** for commits, tests, security, docs and decision records. They
-install per project, with `… playbook rules`.
-
-**Rules work in the cloud too.** They are committed to the project's repo, so a cloud
-session or a review bot has them as soon as it checks out the code. A rule change also shows
-up in review, like any other change.
+are committed to each project's repo, so they work in the cloud too: a cloud session or a
+review bot has them as soon as it checks out the code.
 
 **Two of the rules are about how the agent talks to you.** `conversation-style` tells it to
 open with the answer, then go from the overview to the details. `concision` sets line
@@ -69,15 +67,30 @@ limits: 10 for a chat reply, 3 for a commit message's body.
 where to edit it. `pnpm rules:outdated` lists the rules that have changed since, and
 `pnpm rules:check` fails if a copy was edited by hand, so CI can catch it.
 
-```md title=".claude/rules/git.md"
+```md title=".claude/rules/git.md" wrap
 <!-- playbook:git v7 (2026-11-13) — subject: 50 a target, 72 the limit -->
 <!-- source: andrej-kolic/playbook .rulesync/rules/git.md; edits elsewhere are overwritten -->
 
 # Git Commit Conventions
-Governs commit message content, commit granularity…
+…
+1. **One logical change per commit** — If describing a commit needs "and" to join two unrelated changes, split it. …
+…
+3. **Imperative mood, no trailing period** — "Fix the race condition," not "Fixed" or "Fixes." Read the subject as completing "This commit will ___."
+…
+6. **Never vague** — "update files," "fix bug," "misc changes" say nothing a person can search for or revert against. Name the actual thing that changed.
 ```
 
 The copies are generated with [rulesync](https://github.com/dyoshikawa/rulesync).
+
+## Does it work?
+
+**Reviews find more bugs.** I planted 15 bugs in a test change and measured what Cursor
+found. Two added sentences in the review prompt took it from 6 bugs to all 15, for a third
+more cost per review. The full story is in
+[Claude, review with Cursor](/blog/claude-review-with-cursor/).
+
+**It runs in real projects.** The rules are installed in seven of my other repos, this site
+included, and 148 automated tests run on Linux, macOS and Windows.
 
 ## The tradeoffs
 
@@ -92,6 +105,7 @@ review, so it isn't installed in Cursor.
 
 Check that agents follow the rules, not just that the rules load. I wrote rules for five
 weeks before checking real sessions for rule breaks. Rules load once and fade as a session
-gets longer. Resending them as an output style didn't stop that, so now a Claude Code hook
-adds one line to every message I send: "Always respect every rule of communication:
-conversation-style and concision, in full."
+gets longer. My first fix was to resend them with every request, as a Claude Code output
+style. Then I measured 1,226 replies: late in a session, the share of replies over the
+10-line limit had gone from 11% to 13%, so the fix hadn't worked. Now a hook adds a one-line
+reminder to every message I send.

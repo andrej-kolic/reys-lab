@@ -1,4 +1,5 @@
 ---
+import LogoMark from "./LogoMark.astro";
 import { nav, isCurrent, isHome, site } from "../lib/site";
 
 const path = Astro.url.pathname;
@@ -6,7 +7,7 @@ const path = Astro.url.pathname;
 
 <header class="border-b border-frame">
   <div
-    class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-3 px-5 py-4"
+    class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-1 gap-y-3 sm:gap-x-6 px-5 py-4"
   >
     {/*
       Large and light, not small and bold. At 16px/700 the wordmark was body
@@ -27,32 +28,25 @@ const path = Astro.url.pathname;
       copying the nav's warm underline at a size it was not drawn for.
     */}
     {/*
-      The site is unfinished, so the header says so next to the name, on
-      every page. Small and dim so it never competes with the wordmark: dim
-      is the faintest text colour the gate measures (6.52:1 on the page).
-      Outside the link, so it is not read as part of the name.
-
-      On a phone it sits under the name at 12px, where it is exactly as wide
-      as the name, so the nav keeps its row down to 375px. At 14px, or beside
-      the name, it pushed the nav onto a second row below about 450px.
+      The left padding holds the flask. With it, the nav keeps its row down to
+      375px, with about 3px to spare, and only because the row's gap drops to
+      4px and the nav links' side padding to 8px on a phone.
     */}
-    <div class="flex flex-col sm:flex-row sm:items-baseline sm:gap-3">
-      <a
-        href="/"
-        aria-current={isHome(path) ? "page" : undefined}
-        class="font-display text-xl font-medium tracking-tight transition-colors duration-150 hover:text-accent"
-      >
-        {site.name}
-      </a>
-      <span class="text-xs text-dim sm:text-sm">[in development]</span>
-    </div>
+    <a
+      href="/"
+      aria-current={isHome(path) ? "page" : undefined}
+      class="group relative pl-11 font-display text-xl font-medium tracking-tight transition-colors duration-150 hover:text-accent sm:pl-12"
+    >
+      <LogoMark />{site.name}
+    </a>
 
     {/*
       Each link pads its own hit area to about 40px tall; the negative margins
       keep the header's height and the right edge where they were. The 20px
-      between words is now the two paddings rather than a gap (#14).
+      between words is now the two paddings rather than a gap (#14); on a phone
+      it is 16px, which makes room for the flask.
     */}
-    <nav class="-my-3 -mr-2.5 ml-auto flex flex-wrap" aria-label="Primary">
+    <nav class="-my-3 -mr-2 ml-auto flex flex-wrap sm:-mr-2.5" aria-label="Primary">
       {
         nav.map((item) => {
           const current = isCurrent(path, item);
@@ -70,7 +64,7 @@ const path = Astro.url.pathname;
                 small label link, not white (#21).
               */
               class:list={[
-                "label px-2.5 py-3.5 transition-colors duration-150 hover:!text-label-hover",
+                "label px-2 py-3.5 sm:px-2.5 transition-colors duration-150 hover:!text-label-hover",
                 current
                   ? "!font-semibold !text-warm underline decoration-warm/60 underline-offset-[6px] hover:decoration-label-hover/60"
                   : "",

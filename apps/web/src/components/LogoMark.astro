@@ -1,0 +1,53 @@
+---
+/**
+ * The flask that stands to the left of the site name in the header. The glass
+ * is pale cyan. It turns brand cyan with the name when the link around it,
+ * which carries `group`, is hovered. The liquid is always brand cyan. Hidden
+ * from screen readers because the name beside it already says where the link
+ * goes.
+ *
+ * It is taken out of the flow and centred on the nearest positioned parent,
+ * which leaves room for it with its own left padding. At 36px it is taller
+ * than the name, and in the flow it would make the header taller too.
+ */
+---
+
+<svg
+  viewBox="-253.2 131.3 489.2 484"
+  width="36.4"
+  height="36"
+  class="absolute left-0 top-1/2 -translate-y-1/2 overflow-visible text-(--cool-12) transition-colors duration-150 group-hover:text-accent"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="28"
+  aria-hidden="true"
+>
+  {/* The glass is drawn upright and tilted 45 degrees to the right. */}
+  <g transform="rotate(45)">
+    <path
+      stroke-linecap="round"
+      d="M134.5 71H183V188.09L60.15 370.99A24 24 0 0 0 63.1 401.34L131.73 469.97A24 24 0 0 0 148.7 477H363.3A24 24 0 0 0 380.27 469.97L448.9 401.34A24 24 0 0 0 451.85 370.99L329 188.09V71H377.5"
+    ></path>
+    {/* Two level marks, running in from the upper wall of the neck, clear of
+        the liquid. The space between them is as wide as a mark. */}
+    <path d="M192 99.5H259M192 141.5H259" stroke-width="21"></path>
+  </g>
+  {
+    /* The liquid is not tilted: its surface stays level, as in a real flask.
+       The gap between it and the glass is as wide as the glass line. The
+       command prompt, ">_", says the lab is about code. It is cut out so the
+       header shows through: the pale glass colour is too close to cyan. */
+  }
+  <path
+    d="M-181.3 340.1H65.8L60.8 345.1L18.8 559.2H-56L-197.1 418V343.2ZM-88.3 386.8L-41.1 434L-88.3 481.2L-104.8 464.6L-74.2 434L-104.8 403.4ZM-51.9 457.9H12.8V481.2H-51.9Z"
+    class="fill-accent"
+    fill-rule="evenodd"
+    stroke="none"></path>
+  {/* Three small bubbles of the liquid, rising out of the neck. The top one
+      reaches 1px above the box, so that the box stays centred on the flask. */}
+  <g class="fill-accent" stroke="none">
+    <circle cx="171" cy="203" r="14"></circle>
+    <circle cx="222" cy="182" r="14"></circle>
+    <circle cx="206" cy="133" r="14"></circle>
+  </g>
+</svg>

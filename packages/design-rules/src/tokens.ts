@@ -44,7 +44,7 @@ export const steps = {
   "cool-10": "#2aade9", // unbound: step 10 is DARKER than 9 in the accent
   //                       scales, so the solid hover climbs to 12 instead
   "cool-11": "#48c3ff", // --lab-btn-edge-ink, --lab-*-pressed
-  "cool-12": "#bce8ff", // --lab-solid-hover, --lab-btn-edge-*-hover
+  "cool-12": "#bce8ff", // the logo glass; --lab-solid-hover, --lab-btn-edge-*-hover
   "warm-8": "#816b28",
   "warm-11": "#ffd23f",
   "gray-6": "#3c3950", // experiment 03's ruler secondary, resting border

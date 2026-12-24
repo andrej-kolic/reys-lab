@@ -68,6 +68,7 @@ const readout = [
             metaSub={owner(experiment).name}
             title={experiment.title}
             description={experiment.summary}
+            thumbnail={experiment.thumbnail}
             tag={experiment.status === "open" ? "Open" : "Settled"}
             tagSub={
               experiment.status === "settled" ? experiment.date : undefined

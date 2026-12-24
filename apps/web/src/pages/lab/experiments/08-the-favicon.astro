@@ -22,6 +22,7 @@ import Section from "../../../components/lab/Section.astro";
  * glass cannot be seen on a light one, so there the glass is deep blue, a
  * darker step of the same cyan scale. A favicon can make this switch itself
  * with prefers-color-scheme. The single-colour candidate is cyan on both.
+ * The dark strip uses this site's own background, not a browser's tab grey.
  *
  * The drawing is copied from LogoMark.astro as it stood when this opened,
  * rather than imported, because that component draws one version and is
@@ -104,7 +105,7 @@ const candidates = [
 ];
 
 const strips = [
-  { name: "Dark tab", bg: "#35363a", ink: "#e8eaed", glass: "var(--cool-12)" },
+  { name: "Dark tab", bg: "var(--lab-bg)", ink: "#e8eaed", glass: "var(--cool-12)" },
   { name: "Light tab", bg: "#ffffff", ink: "#202124", glass: "var(--cool-7)" },
 ];
 
@@ -137,7 +138,7 @@ const sizes = [128, 32, 16];
   <Section
     id="candidates"
     title="Candidates"
-    note="Each at 128, 32 and 16px, on a dark and a light tab colour."
+    note="Each at 128, 32 and 16px, on this site’s dark background and on a light tab colour."
   >
     <div class="space-y-6">
       {

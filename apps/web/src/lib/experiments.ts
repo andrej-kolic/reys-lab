@@ -1,3 +1,14 @@
+import type { ImageMetadata } from "astro";
+import choosingAPalette from "../assets/experiments/01-choosing-a-palette.webp";
+import theHeroSignature from "../assets/experiments/02-the-hero-signature.webp";
+import thePrimaryAction from "../assets/experiments/03-the-primary-action.webp";
+import theScreenshotThumbnail from "../assets/experiments/04-the-screenshot-thumbnail.webp";
+import theContentsBox from "../assets/experiments/05-the-contents-box.webp";
+import postsAndTheirProjects from "../assets/experiments/06-posts-and-their-projects.webp";
+import currentRoles from "../assets/experiments/07-current-roles.webp";
+import theFavicon from "../assets/experiments/08-the-favicon.webp";
+import theExperimentList from "../assets/experiments/09-the-experiment-list.webp";
+
 /**
  * The experiment registry.
  *
@@ -43,7 +54,17 @@ export interface Experiment {
   status: "open" | "settled";
   /** ISO date. Opened, or settled — whichever the status says. */
   date: string;
+  /** One sentence: the question, then what won. The picture does the rest. */
   summary: string;
+  /**
+   * What the lab index shows at the start of the row: a close crop of the
+   * winner, 480 × 300, because a whole page shrunk to 160px cannot be read.
+   * Where the winner alone says nothing, the crop shows the candidates, as
+   * 01 does: violet alone looks like any page of this site. An open
+   * experiment shows its candidates too, until one wins. Chosen in
+   * experiment 09.
+   */
+  thumbnail: ImageMetadata;
   /**
    * Required, always. An experiment with an implicit owner reads as hanging
    * in space — which is exactly what it looked like when the site's own
@@ -54,6 +75,17 @@ export interface Experiment {
 
 export const experiments: Experiment[] = [
   {
+    number: "09",
+    slug: "09-the-experiment-list",
+    title: "The experiment list",
+    status: "settled",
+    date: "2026-12-24",
+    project: "reys-lab",
+    summary:
+      "Whether a row in the lab's list gets a picture, and on which side; a picture on the left won.",
+    thumbnail: theExperimentList,
+  },
+  {
     number: "08",
     slug: "08-the-favicon",
     title: "The favicon",
@@ -61,7 +93,8 @@ export const experiments: Experiment[] = [
     date: "2026-12-23",
     project: "reys-lab",
     summary:
-      "How much of the header's flask to keep in a browser tab, at 16px. Four candidates, each with less detail than the last: the full logo, no bubbles or ticks, no prompt, and one colour. D won: glass and liquid only, both cyan, with a thicker line.",
+      "How much of the header's flask to keep in a 16px browser tab; only the glass and the liquid stayed, both cyan.",
+    thumbnail: theFavicon,
   },
   {
     number: "07",
@@ -71,7 +104,8 @@ export const experiments: Experiment[] = [
     date: "2026-10-31",
     project: "reys-lab",
     summary:
-      "How the CV marks a role that has not ended. Four candidates on the CV's top three roles: the open dash it ships with, “Present”, “Present” with accent-coloured years, and “Present” with hollow dots for finished roles. D won: “Present”, and a hollow dot for every finished role.",
+      "How the CV marks a role that has not ended; “Present” won, with a hollow dot for every finished role.",
+    thumbnail: currentRoles,
   },
   {
     number: "06",
@@ -81,7 +115,8 @@ export const experiments: Experiment[] = [
     date: "2026-10-28",
     project: "reys-lab",
     summary:
-      "How a post links to the project it is about, and how the project page lists its posts. Six placements on a post, three list forms; E and B won: the project in the post's date line and again after its last paragraph, and a plain link list on the project page.",
+      "How a post and its project link to each other; the post names the project in its date line and again at the end, and the project page lists its posts.",
+    thumbnail: postsAndTheirProjects,
   },
   {
     number: "05",
@@ -91,7 +126,8 @@ export const experiments: Experiment[] = [
     date: "2026-10-27",
     project: "reys-lab",
     summary:
-      "Where a long post's contents go. Six placements on a full test post; F won: a sticky side column from 1280px that folds into a “Contents” button in the pinned top bar below it.",
+      "Where a long post's contents go; a sticky side column won, folding into a button in the top bar on narrow screens.",
+    thumbnail: theContentsBox,
   },
   {
     number: "04",
@@ -101,7 +137,8 @@ export const experiments: Experiment[] = [
     date: "2026-09-30",
     project: "rookie-trader",
     summary:
-      "How a screenshot sits in the card's image band without looking cut off. Five treatments; the winner changed the band itself, from 2:1 to a screenshot's 16:10, with the image whole inside a gap.",
+      "How a screenshot sits in a project card without looking cut off; the card's image band changed to the screenshot's shape.",
+    thumbnail: theScreenshotThumbnail,
   },
   {
     number: "01",
@@ -111,7 +148,8 @@ export const experiments: Experiment[] = [
     date: "2026-09-20",
     project: "reys-lab",
     summary:
-      "Four palettes built, three judged at full-screen scale, violet c won. Frozen: the losing palettes still render there and nowhere else on the site.",
+      "Which palette the site uses; violet won over navy and jungle, judged at full-screen scale.",
+    thumbnail: choosingAPalette,
   },
   {
     number: "03",
@@ -121,7 +159,8 @@ export const experiments: Experiment[] = [
     date: "2026-09-21",
     project: "reys-lab",
     summary:
-      "Ten candidates, and the winner was not in the grid. The question looked like which treatment and hue the primary should take; it was really a rule the pair never had — a fill means primary, so the secondary never gets one.",
+      "How the main button stands out from the one beside it; the winner is a rule: only the main button is ever filled.",
+    thumbnail: thePrimaryAction,
   },
   {
     number: "02",
@@ -131,7 +170,8 @@ export const experiments: Experiment[] = [
     date: "2026-09-30",
     project: "reys-lab",
     summary:
-      "Whether the name carries a multi-hue gradient, and drawn from what. Six fills including no fill at all; A won — no fill, the name stays near-white.",
+      "Whether the name on the home page gets a colour gradient; it does not, and stays near-white.",
+    thumbnail: theHeroSignature,
   },
 ];
 

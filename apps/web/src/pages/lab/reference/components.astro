@@ -7,6 +7,8 @@ import ProjectCard from "../../../components/ProjectCard.astro";
 import grounderDiagram from "../../../content/projects/grounder/diagram.svg";
 import rookieThumbnail from "../../../content/projects/rookie-trader/thumbnail.webp";
 import ListRow from "../../../components/ListRow.astro";
+import heroSignature from "../../../assets/experiments/02-the-hero-signature.webp";
+import palette from "../../../assets/experiments/01-choosing-a-palette.webp";
 import Timeline, { type Role } from "../../../components/Timeline.astro";
 
 // Samples render through the real components, not copies of their markup —
@@ -60,7 +62,8 @@ const experiments = [
     status: "Settled",
     date: "2026-09-30",
     summary:
-      "Whether the name carries a multi-hue gradient, and drawn from what.",
+      "Whether the name on the home page gets a colour gradient; it does not, and stays near-white.",
+    thumbnail: heroSignature,
   },
   {
     number: "01",
@@ -69,7 +72,8 @@ const experiments = [
     status: "Settled",
     date: "2026-09-20",
     summary:
-      "Four palettes built, three judged at full-screen scale, violet c won.",
+      "Which palette the site uses; violet won over navy and jungle, judged at full-screen scale.",
+    thumbnail: palette,
   },
 ];
 
@@ -185,7 +189,7 @@ const shellCode = `pnpm --filter @reys-lab/deploy-cloudflare deploy`;
     id="experiment-row"
     rule={false}
     title="Experiment row"
-    note="The same row on the lab index. Number over project, set apart; status in a fixed-width column so every description wraps at the same point."
+    note="The same row on the lab index. A 16:10 crop of the winner comes first, with the number and project under the summary; status in a fixed-width column so every description wraps at the same point."
   >
     <div class="rounded-xl border border-border bg-surface">
       {
@@ -196,6 +200,7 @@ const shellCode = `pnpm --filter @reys-lab/deploy-cloudflare deploy`;
             metaSub={experiment.project}
             title={experiment.title}
             description={experiment.summary}
+            thumbnail={experiment.thumbnail}
             tag={experiment.status}
             tagSub={experiment.date}
             tagTone={experiment.status === "Open" ? "warm" : "dim"}

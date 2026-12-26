@@ -7,47 +7,44 @@
  * goes.
  *
  * It is taken out of the flow and centred on the nearest positioned parent,
- * which leaves room for it with its own left padding. At 36px it is taller
+ * which leaves room for it with its own left padding. At 35px it is taller
  * than the name, and in the flow it would make the header taller too.
  */
 ---
 
 <svg
-  viewBox="-253.2 131.3 489.2 484"
+  viewBox="-244.4 143.3 480.4 463.1"
   width="36.4"
-  height="36"
+  height="35.1"
   class="absolute left-0 top-1/2 -translate-y-1/2 overflow-visible text-(--cool-12) transition-colors duration-150 group-hover:text-accent"
   fill="none"
   stroke="currentColor"
   stroke-width="28"
   aria-hidden="true"
 >
-  {/* The glass is drawn upright and tilted 45 degrees to the right. */}
+  {/* The glass is drawn upright and tilted 45 degrees to the right. The sides
+      meet the lower walls at a right angle, as on the favicon, so once tilted
+      they run level and upright. */}
   <g transform="rotate(45)">
     <path
       stroke-linecap="round"
-      d="M134.5 71H183V188.09L60.15 370.99A24 24 0 0 0 63.1 401.34L131.73 469.97A24 24 0 0 0 148.7 477H363.3A24 24 0 0 0 380.27 469.97L448.9 401.34A24 24 0 0 0 451.85 370.99L329 188.09V71H377.5"
+      d="M151.5 71H200V208L58.07 349.93A24 24 0 0 0 58.07 383.87L144.17 469.97A24 24 0 0 0 161.14 477H350.86A24 24 0 0 0 367.83 469.97L453.93 383.87A24 24 0 0 0 453.93 349.93L312 208V71H360.5"
     ></path>
-    {/* Two level marks, running in from the upper wall of the neck, clear of
-        the liquid. The space between them is as wide as a mark. */}
-    <path
-      stroke-linecap="round"
-      stroke-width="21"
-      d="M192 99.5H248.5M192 141.5H248.5"></path>
   </g>
   {
     /* The liquid is not tilted: its surface stays level, as in a real flask.
+       It fills the body and rises a little way into the neck.
        The gap between it and the glass is as wide as the glass line. The
        command prompt, ">_", says the lab is about code. It is cut out so the
        header shows through: the pale glass colour is too close to cyan. */
   }
   <path
-    d="M-181.3 340.1H65.8L60.8 345.1L18.8 559.2H-56L-197.1 418V343.2ZM-96.3 378.8L-49.1 426L-96.3 473.2L-112.8 456.6L-82.2 426L-112.8 395.4ZM-59.9 449.9H4.8V473.2H-59.9Z"
+    d="M-188.4 330.5H11.7L42.2 300H81.8L31.5 350.3V550.4H-64.8L-188.4 426.8ZM-100.8 367.3L-53.6 414.5L-100.8 461.7L-117.3 445.1L-86.7 414.5L-117.3 383.9ZM-64.4 438.4H0.3V461.7H-64.4Z"
     class="fill-accent"
     fill-rule="evenodd"
     stroke="none"></path>
   {/* Three small bubbles of the liquid, rising out of the neck. The top one
-      reaches 1px above the box, so that the box stays centred on the flask. */}
+      reaches 2px above the box, so that the box stays centred on the flask. */}
   <g class="fill-accent" stroke="none">
     <circle cx="171" cy="203" r="14"></circle>
     <circle cx="222" cy="182" r="14"></circle>

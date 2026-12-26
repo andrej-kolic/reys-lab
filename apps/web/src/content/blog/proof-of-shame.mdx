@@ -8,8 +8,8 @@ projects: ["playbook"]
 Remember that time when you embarrassed yourself in front of everyone, and how that
 glorious moment keeps popping up whenever you find yourself in a similar situation?
 
-Me too. But my coding agents don't! They seem to be those shameless, overconfident bullies
-who think they can manifest something into existence just by believing it is true. And as
+Me too. But my coding agents don't! They're the kind of shameless, overconfident
+bullies who think they can manifest something into existence just by believing it is true. And as
 much as defining the rules of the game can narrow down choices to a more meaningful set of
 solutions, it can't provide that painful slap in the face that an uncomfortable memory so
 easily can.
@@ -23,10 +23,10 @@ given it a shape -- after some research I bumped into architecture decision reco
 (ADRs), popularized by
 [Michael Nygard](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions).
 
-In short, he advised keeping a track record because without the reason behind a past
+In short, he advised writing decisions down, because without the reason behind a past
 decision, a newcomer can only blindly accept it or blindly change it, and Nygard wanted
-people to avoid both. Decisions are to be recorded one per file, immutable, and in a
-certain format: Title, Status, Context, Decision, Consequences.
+people to avoid both. One decision per file, never rewritten, always in the same format:
+Title, Status, Context, Decision, Consequences.
 
 I wanted even more -- a real proof of shame -- so I added a "Rejected" section, and
 formalized everything as a rule in my [Playbook](/projects/playbook) project. This is the current version at the
@@ -59,7 +59,7 @@ And it turned out to work well: days later, Claude was about to break a package 
 boundary in my monorepo by importing from a product package into a tooling package.
 Instead, it changed its own plan and pointed me to the decision record that forbids it.
 
-I also learned something else: shame can be forgotten! I was on my way to repeating my
+It also helped me realize my own memory has black holes! I was on my way to repeat my
 mistake by excluding some e2e tests from the CI pipeline and making them manual, when
 Claude did what it likes to do most -- tell me I'm wrong. This time, however, it cited my
 own decision from 10 days ago, so I had to hold my punch. Hey, it's never too late to

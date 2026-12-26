@@ -1,0 +1,66 @@
+---
+title: "Proof of Shame"
+description: "or The Importance of Decision Records"
+date: 2026-12-26
+projects: ["playbook"]
+---
+
+Remember that time when you embarrassed yourself in front of everyone, and how that
+glorious moment keeps popping up whenever you find yourself in a similar situation?
+
+Me too. But my coding agents don't! They're the kind of shameless, overconfident
+bullies who think they can manifest something into existence just by believing it is true. And as
+much as defining the rules of the game can narrow down choices to a more meaningful set of
+solutions, it can't provide that painful slap in the face that an uncomfortable memory so
+easily can.
+
+So I decided to give my agents (and future me) the joy of shame. I already had [Grounder](/projects/grounder),
+my personal project I use for portable agent memory, but that's just the tip of the
+iceberg, the happy path -- I also wanted the dark corridors of rejection.
+
+And as with almost everything else, it turned out someone had already thought of it and
+given it a shape -- after some research I bumped into architecture decision records
+(ADRs), popularized by
+[Michael Nygard](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions).
+
+In short, he advised writing decisions down, because without the reason behind a past
+decision, a newcomer can only blindly accept it or blindly change it, and Nygard wanted
+people to avoid both. One decision per file, never rewritten, always in the same format:
+Title, Status, Context, Decision, Consequences.
+
+I wanted even more -- a real proof of shame -- so I added a "Rejected" section, and
+formalized everything as a rule in my [Playbook](/projects/playbook) project. This is the current version at the
+time of writing:
+
+```md title=".rulesync/rules/decisions.md" wrap
+<!-- playbook:decisions v3 (2026-11-28) — example link uses a placeholder path -->
+
+## The file
+
+1. **Default folder `docs/decisions/`**, file name `NNNN-short-slug.md`. `NNNN` is the next number, zero-padded; numbers are never reused, even for a deleted record.
+2. **One decision per record.**
+3. **The title states the decision**, such as `One TARGET_URL override for every browser target`, not the topic (`App URL`).
+4. **Sections**, in this order:
+
+   4.1 `- Status: accepted` and `- Date: YYYY-MM-DD` lines under the title.
+
+   4.2 `## Context`: the problem and the constraints that forced a choice.
+
+   4.3 `## Decision`: what was chosen, stated as what the code or the project now does.
+
+   4.4 `## Rejected`: each option that was turned down, and why. List only options someone would really choose; leave the section out when there were none.
+
+   4.5 `## Consequences`: what follows from the decision, the costs included.
+
+5. **Link the record where the decision applies**: from the doc that describes the behavior (`Why: [<record title>](decisions/NNNN-short-slug.md)`, path relative to that doc), and from a code comment at the spot a reader would question.
+```
+
+And it turned out to work well: days later, Claude was about to break a package dependency
+boundary in my monorepo by importing from a product package into a tooling package.
+Instead, it changed its own plan and pointed me to the decision record that forbids it.
+
+It also helped me realize my own memory has black holes! I was on my way to repeat my
+mistake by excluding some e2e tests from the CI pipeline and making them manual, when
+Claude did what it likes to do most -- tell me I'm wrong. This time, however, it cited my
+own decision from 10 days ago, so I had to hold my punch. Hey, it's never too late to
+learn forgiveness -- especially if you are to actually forgive yourself! 🧘
